@@ -132,3 +132,70 @@ class TicketEventSerializer(serializers.ModelSerializer):
             "actor",
             "createdAt"
         ]
+
+class TicketListQuerySerializer(serializers.Serializer):
+
+    status = serializers.ChoiceField(
+        choices=Ticket.Status.choices,
+        required=False
+    )
+
+    category = serializers.ChoiceField(
+        choices=Ticket.Category.choices,
+        required=False
+    )
+
+    priority = serializers.ChoiceField(
+        choices=Ticket.Priority.choices,
+        required=False
+    )
+
+    q = serializers.CharField(
+        required=False,
+        allow_blank=True,
+        trim_whitespace=True
+    )
+
+    page = serializers.IntegerField(
+        required=False,
+        default=1,
+        min_value=1
+    )
+
+    limit = serializers.IntegerField(
+        required=False,
+        default=10,
+        min_value=1,
+        max_value=100
+    )
+
+class TicketUpdateSerializer(serializers.Serializer):
+
+    category = serializers.ChoiceField(
+        choices=Ticket.Category.choices,
+        required=False
+    )
+
+    priority = serializers.ChoiceField(
+        choices=Ticket.Priority.choices,
+        required=False
+    )
+
+    status = serializers.ChoiceField(
+        choices=Ticket.Status.choices,
+        required=False
+    )
+
+    assigneeId = serializers.IntegerField(
+        required=False,
+        allow_null=True
+    )
+
+    def validate(self, attrs):
+
+        if not attrs:
+            raise serializers.ValidationError(
+                "At least one field must be provided."
+            )
+
+        return attrs
